@@ -224,13 +224,9 @@ class InstrumentedPCA(BaseEstimator):
                                         data_type=data_type, **kwargs)
 
         # Store estimates
+        # Concatenate estimated latent factors with pre-specified factors (PSF)
+        # Note: PSF already includes the intercept row if intercept=True (added above)
         if self.PSFcase:
-            date_ln = len(metad["dates"])
-            if self.intercept and self.has_PSF:
-                PSF = np.concatenate((PSF, np.ones((1, date_ln))),
-                                     axis=0)
-            elif self.intercept:
-                PSF = np.ones((1, date_ln))
             if Factors is not None:
                 Factors = np.concatenate((Factors, PSF), axis=0)
             else:
